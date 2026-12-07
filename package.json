@@ -17,7 +17,7 @@
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@tanstack/react-virtual": "^3.14.28",
+    "@tanstack/react-virtual": "^3.14.32",
     "bootstrap": "^5.3.9",
     "chart.js": "^4.6.2",
     "idb": "^8.0.4",
