@@ -42,7 +42,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
     "react-doctor": "^0.9.23",
-    "sass": "^1.109.0",
+    "sass": "^2.3.0",
     "satori": "^0.67.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.77.0",
