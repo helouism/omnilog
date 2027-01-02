@@ -5,8 +5,9 @@
  *
  * 1. Builds a Vite SSR bundle (vite.ssr.config.ts) → dist/server/entry-server.js
  * 2. For each route: renders app HTML, generates a unique OG image PNG, and
- *    injects both into the dist/index.html template.
- * 3. Writes dist/<route>/index.html + dist/<route>/og.png
+ *    injects both into the Cloudflare assets index.html template.
+ * 3. Writes .cloudflare/output/v1/workers/default/assets/<route>/index.html
+ *    and og.png.
  *
  * Cloudflare Workers Assets serves these static files directly — before the SPA
  * fallback — so crawlers receive real HTML instead of an empty <div id="root">.
@@ -147,7 +148,8 @@ async function main() {
   // pathToFileURL handles Windows drive-letter paths correctly
   const { render } = await import(pathToFileURL(entryPath).href);
 
-  const template = readFileSync(resolve(root, 'dist/index.html'), 'utf-8');
+  const assetsDir = resolve(root, '.cloudflare/output/v1/workers/default/assets');
+  const template = readFileSync(resolve(assetsDir, 'index.html'), 'utf-8');
 
   for (const route of ROUTES) {
     try {
@@ -161,8 +163,8 @@ async function main() {
       const ogPng = await generateOgImage(imageTitle, route.subtitle);
 
       const outDir = route.path === '/'
-        ? resolve(root, 'dist')
-        : resolve(root, 'dist', route.path.slice(1));
+        ? assetsDir
+        : resolve(assetsDir, route.path.slice(1));
 
       mkdirSync(outDir, { recursive: true });
       writeFileSync(resolve(outDir, 'og.png'), ogPng);
